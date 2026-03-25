@@ -1,0 +1,26 @@
+[package]
+name = "rusty-api"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "api"
+src = "src/bin/api.rs"
+
+[[bin]]
+name = "rabbit_consumer"
+src = "src/bin/rabbit_consumer.rs"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+amiquip = { version = "0.4.2", default-features = false }
+axum = "0.6.10"
+futures = "0.3.26"
+mongodb = { version= "2.4.0", default-features = false, features = ["tokio-runtime"] }
+serde = { version = "1.0.154", features = ["derive"] }
+serde_json = "1.0.94"
+sqlx = { version = "0.6.2", features = [ "runtime-tokio-native-tls" , "postgres" ] }
+tokio = { version = "1.26.0", features = ["full"] }
+tracing = "0.1.37"
+tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
