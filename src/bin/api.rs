@@ -5,11 +5,8 @@ use axum::{
 use mongodb::{options::ClientOptions, Client};
 use sqlx::{migrate::Migrator, postgres::PgPoolOptions};
 
-use std::{
-    net::SocketAddr,
-    sync::{Arc, Mutex},
-};
-use tracing::{info, Level, error};
+use std::sync::{Arc, Mutex};
+use tracing::{info, Level};
 use tracing_subscriber::FmtSubscriber;
 
 use rusty_api::{
@@ -66,14 +63,11 @@ async fn main() {
         .route("/events", get(get_all_events))
         .with_state(shared_state);
 
-    let addr = SocketAddr::from(([0, 0, 0, 0], 3000));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
+        .await
+        .unwrap();
 
-    info!("listening on address {}", addr);
+    info!("listening on address {}", listener.local_addr().unwrap());
 
-    let server = axum::Server::bind(&addr)
-        .serve(app.into_make_service());
-
-    if let Err(err) = server.await {
-        error!("server error: {}", err);
-    }
+    axum::serve(listener, app.into_make_service()).await.unwrap()
 }

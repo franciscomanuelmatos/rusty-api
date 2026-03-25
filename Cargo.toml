@@ -15,7 +15,7 @@ src = "src/bin/rabbit_consumer.rs"
 
 [dependencies]
 amiquip = { version = "0.4.2", default-features = false }
-axum = "0.6.10"
+axum = "0.8.8"
 futures = "0.3.26"
 mongodb = { version= "3.5.2", default-features = false, features = ["bson-3", "compat-3-0-0", "rustls-tls"] }
 serde = { version = "1.0.154", features = ["derive"] }
