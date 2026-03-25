@@ -20,12 +20,12 @@ pub async fn get_all_events(
     let collection = &app_state.mongo_conn.collection("events");
 
     let cursor = collection
-        .find(doc! {}, None)
+        .find(doc! {})
+        .await
         .map_err(|err| {
             error!("{}", err);
             ApiError::InternalServerError
-        })
-        .await?;
+        })?;
 
     let events: Vec<Event> = cursor
         .try_collect()
@@ -50,5 +50,5 @@ pub async fn create_event(
         timestamp: DateTime::now(),
     };
 
-    collection.insert_one(event, None).await
+    collection.insert_one(event).await
 }
