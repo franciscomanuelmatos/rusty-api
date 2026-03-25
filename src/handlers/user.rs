@@ -24,7 +24,7 @@ pub async fn create_user(
         "INSERT INTO users (username) VALUES($1) RETURNING id, username",
     )
     .bind(&user.username)
-    .fetch_optional(&mut tx)
+    .fetch_optional(&mut *tx)
     .await
     .map_err(|err| {
         error!("{}", err);
